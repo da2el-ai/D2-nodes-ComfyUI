@@ -210,6 +210,12 @@ D2 Nodes ComfyUI
 ## :blossom: Changelog
 
 
+**2026.12.09**
+
+- `D2_ProgressPreview`: サブフォルダに保存した画像がプレビューに表示されない問題を修正（PR #16）
+- 画像 URL のファイル名・フォルダ名に `&` `#` `+` や空白が含まれると画像が開けない問題を修正
+- `D2_QueueButton` / `D2_ProgressPreview` / `Prompt convert dialog`: パレットのスタイルを、使われなくなった `p-panel` から `floating-panel` に切り替え
+
 **2026.11.17**
 
 - `Prompt convert dialog`: `Prompt convert` ボタンを、画面上部のアクションバーへドラッグ＆ドロップで収納できるように

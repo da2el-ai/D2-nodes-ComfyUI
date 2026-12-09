@@ -207,6 +207,12 @@ If you have installed any of the following custom nodes previously, please remov
 
 ## :blossom: Changelog
 
+**2026.12.09**
+
+- `D2_ProgressPreview`: Fixed images saved in a subfolder not being shown in the preview (PR #16)
+- Fixed images failing to open when the file or folder name contains `&`, `#`, `+` or spaces
+- `D2_QueueButton` / `D2_ProgressPreview` / `Prompt convert dialog`: Switched the palette style from the no longer used `p-panel` to `floating-panel`
+
 **2026.11.17**
 
 - `Prompt convert dialog`: The `Prompt convert` button can now be docked in the actionbar at the top of the screen by drag & drop

@@ -95,11 +95,11 @@ class D2_FloatContainer {
      */
     _createContainer() {
         this.container = document.createElement("div");
-        this.container.classList.add("p-panel", "d2-float-container");
+        this.container.classList.add("floating-panel", "d2-float-container");
         document.querySelector("body").appendChild(this.container);
 
         this.frame = document.createElement("div");
-        this.frame.classList.add("p-panel-content", "flex", "flex-nowrap", "items-center", "d2-float-container__frame");
+        this.frame.classList.add("flex", "flex-nowrap", "items-center", "d2-float-container__frame");
         this.container.appendChild(this.frame);
 
         const dragHandle = document.createElement("span");

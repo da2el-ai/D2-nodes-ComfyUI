@@ -209,6 +209,12 @@
 
 ## :blossom: 更新日誌
 
+**2026.12.09**
+
+- `D2_ProgressPreview`：修正儲存在子資料夾的圖片無法在預覽中顯示的問題（PR #16）
+- 修正檔名或資料夾名稱包含 `&`、`#`、`+` 或空白時無法開啟圖片的問題
+- `D2_QueueButton` / `D2_ProgressPreview` / `Prompt convert dialog`：面板樣式從已不再使用的 `p-panel` 改為 `floating-panel`
+
 **2026.11.17**
 
 - `Prompt convert dialog`：`Prompt convert` 按鈕現在可透過拖放收納到畫面上方的動作列（actionbar）

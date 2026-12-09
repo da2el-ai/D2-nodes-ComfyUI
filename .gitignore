@@ -4,3 +4,4 @@ config/sizeselector_config.yaml
 config/template_config.yaml
 .claude/
 CLAUDE.md
+config/.stfolder/
