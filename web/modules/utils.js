@@ -46,14 +46,15 @@ const findWidgetByType = (node, type) => {
 
 /**
  * APIから画像を取得するURL
- * @param {*} filename 
- * @param {*} type "temp" or ""
+ * ファイル名・フォルダ名に & # + 空白などが含まれても壊れないようエンコードする
+ * @param {string} filename
+ * @param {string} type "output" / "temp" / "input"。空なら type を付けない（サーバー側で output 扱い）
+ * @param {string} subfolder
  */
 const getImageUrlFromApi = (filename, type="", subfolder="") => {
-    const previewParam = type === "temp" ? '&type=temp' : '';
-    const subfolderParam = type !== "" ? `&subfolder=${subfolder}` : '';
-    const url = api.apiURL(`/view?filename=${filename}${previewParam}${subfolderParam}`);
-    return url;
+    const typeParam = type !== "" ? `&type=${encodeURIComponent(type)}` : '';
+    const params = `filename=${encodeURIComponent(filename)}${typeParam}&subfolder=${encodeURIComponent(subfolder)}`;
+    return api.apiURL(`/view?${params}`);
 };
 
 

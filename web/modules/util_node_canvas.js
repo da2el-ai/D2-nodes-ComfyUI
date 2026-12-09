@@ -1,4 +1,4 @@
-import { api } from "../../../scripts/api.js";
+import { getImageUrlFromApi } from "./utils.js";
 
 /**
  * ノード内キャンバスを持つノード（D2 Create Point / D2 Create Masks）の共有ユーティリティ。
@@ -60,8 +60,7 @@ const computeCanvasSize = (width, ratio, fallbackWidth) => {
 
 /**
  * image ウィジェットの値から /view の URL を組み立てる。
- * modules/utils.js の getImageUrlFromApi は temp / output 用で type=input を付けられず、
- * input フォルダの画像が 404 になるためここで組み立てる。
+ * 値は "subfolder/ファイル名 [type]" 形式なので分解してから渡す（type 省略時は input）。
  */
 const buildInputImageUrl = (imageValue) => {
     let value = String(imageValue).trim();
@@ -78,8 +77,7 @@ const buildInputImageUrl = (imageValue) => {
     const subfolder = separator >= 0 ? value.substring(0, separator) : "";
     const filename = separator >= 0 ? value.substring(separator + 1) : value;
 
-    const params = `filename=${encodeURIComponent(filename)}&type=${encodeURIComponent(type)}&subfolder=${encodeURIComponent(subfolder)}`;
-    return api.apiURL(`/view?${params}`);
+    return getImageUrlFromApi(filename, type, subfolder);
 };
 
 
