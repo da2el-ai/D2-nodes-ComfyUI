@@ -207,6 +207,10 @@ If you have installed any of the following custom nodes previously, please remov
 
 ## :blossom: Changelog
 
+**2026.12.16**
+
+- `D2_SaveAudioEagle`: Fixed saving failing with `Required input is missing: audioUI`, and the selected format not being applied
+
 **2026.12.09**
 
 - `D2_ProgressPreview`: Fixed images saved in a subfolder not being shown in the preview (PR #16)

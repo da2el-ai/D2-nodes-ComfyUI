@@ -209,6 +209,10 @@
 
 ## :blossom: 更新日誌
 
+**2026.12.16**
+
+- `D2_SaveAudioEagle`：修正執行時出現 `Required input is missing: audioUI` 而無法儲存，以及儲存格式設定未被套用的問題
+
 **2026.12.09**
 
 - `D2_ProgressPreview`：修正儲存在子資料夾的圖片無法在預覽中顯示的問題（PR #16）

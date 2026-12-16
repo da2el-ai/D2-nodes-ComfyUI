@@ -21,14 +21,15 @@ class D2_SaveAudioEagle(io.ComfyNode):
             is_output_node=True,
             inputs=[
                 io.Audio.Input("audio"),
-                io.String.Input("filename_prefix", default="audoi/ComfyUI"),
+                io.String.Input("filename_prefix", default="audio/ComfyUI"),
                 io.String.Input("eagle_folder", default=""),
                 io.Combo.Input("format", options=["FLAC", "MP3", "Opus"], default="FLAC"),
                 io.Combo.Input("mp3_quality", options=["V0", "128k", "320k"], default="V0"),
                 io.Combo.Input("opus_quality", options=["64k", "96k", "128k", "192k", "320k"], default="128k"),
                 io.String.Input("memo_text", default=""),
                 # これがないと再生UIが表示されない
-                io.Custom("AUDIO_UI").Input("audioUI"),
+                # AUDIO_UI ウィジェットは serialize されずプロンプトに値が載らないため、必須にすると検証エラーになる
+                io.Custom("AUDIO_UI").Input("audioUI", optional=True),
             ],
             # End Loop の termination 等へ繋げられるよう入力音声と保存先パスを返す
             outputs=[
@@ -55,8 +56,10 @@ class D2_SaveAudioEagle(io.ComfyNode):
 
         # AudioSaveHelper.save_audio は cls.hidden.prompt / extra_pnginfo を読むので、
         # V3 では cls をそのまま渡せばよい（V1 の SimpleNamespace 細工は不要）
+        # AudioSaveHelper は小文字の形式名（flac / mp3 / opus）しか受け付けない
+        # 選択肢の表記は既存ワークフロー互換のため大文字のまま残し、ここで変換する
         saved = UI.AudioSaveHelper.get_save_audio_ui(
-            audio, filename_prefix=filename_prefix, cls=cls, format=format, quality=quality
+            audio, filename_prefix=filename_prefix, cls=cls, format=format.lower(), quality=quality
         )
         saved_dict = saved.as_dict()
 

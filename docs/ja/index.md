@@ -210,6 +210,10 @@ D2 Nodes ComfyUI
 ## :blossom: Changelog
 
 
+**2026.12.16**
+
+- `D2_SaveAudioEagle`: 実行時に `Required input is missing: audioUI` で保存できない問題と、保存形式の指定が反映されない問題を修正
+
 **2026.12.09**
 
 - `D2_ProgressPreview`: サブフォルダに保存した画像がプレビューに表示されない問題を修正（PR #16）
